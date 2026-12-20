@@ -11,8 +11,12 @@ curl -fsSL https://github.com/raiharsh88/shadow-cli/releases/latest/download/ins
 
 Requires macOS 12 or later, Apple silicon or Intel. The installer puts one
 file, `shadow`, in `~/.local/bin` (no sudo) and checks every download against
-the release's `SHA256SUMS` (SHA-256) before installing it. A specific version:
-`... | sh -s -- --version v0.5.0`.
+the release's `SHA256SUMS` (SHA-256) before installing it. If `~/.local/bin`
+is not on your PATH, it adds one line ending in `# shadow installer: PATH` to
+your shell's start-up file and, when it can without sudo, links `shadow` into
+a folder already on PATH, so `shadow login` works right away
+(`... | sh -s -- --no-modify-path` to skip that; `--uninstall` undoes it).
+A specific version: `... | sh -s -- --version v0.5.1`.
 
 More at [shadowcli.dev](https://shadowcli.dev).
 
